@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QueueFlow | Ticket Counter Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="QueueFlow home">
+        <span class="brand-mark">Q</span>
+        <span>queue<span class="brand-light">flow</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" type="button"><span class="nav-icon">▦</span> Queue dashboard</button>
+      <div class="sidebar-note">
+        <div class="note-icon">↗</div>
+        <strong>First in, first out.</strong>
+        <p>A simple, fair way to keep every line moving.</p>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot"></span> Simulator is running</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">QUEUE MANAGEMENT / OVERVIEW</div>
+          <h1>Ticket counter</h1>
+          <p class="subtitle">Manage arrivals, serve customers, and keep things moving.</p>
+        </div>
+        <div class="topbar-right">
+          <div class="live-pill"><span class="status-dot"></span> LIVE SIMULATION</div>
+          <div class="avatar">TC</div>
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="Queue statistics">
+        <article class="stat-card">
+          <div class="stat-top"><span>Waiting now</span><span class="stat-icon blue">≋</span></div>
+          <div class="stat-value" id="waitingCount">0</div>
+          <div class="stat-foot">Customers in the queue</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Now serving</span><span class="stat-icon green">➜</span></div>
+          <div class="stat-value serving-value" id="nowServing">—</div>
+          <div class="stat-foot" id="servingSub">Ready for the next customer</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Served today</span><span class="stat-icon violet">✓</span></div>
+          <div class="stat-value" id="servedCount">0</div>
+          <div class="stat-foot">Successfully completed</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Next token</span><span class="stat-icon amber">#</span></div>
+          <div class="stat-value" id="nextToken">001</div>
+          <div class="stat-foot">Up next for a new arrival</div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="left-column">
+          <article class="panel add-panel">
+            <div class="panel-heading">
+              <div><div class="eyebrow">NEW ARRIVAL</div><h2>Add to queue</h2></div>
+              <span class="heading-symbol">＋</span>
+            </div>
+            <form id="customerForm">
+              <label for="customerName">Customer name</label>
+              <div class="input-row">
+                <input id="customerName" type="text" maxlength="40" placeholder="e.g. Priya Sharma" autocomplete="off" required />
+                <button class="primary-btn" type="submit"><span>＋</span> Add customer</button>
+              </div>
+              <div class="form-hint">A unique token number will be generated automatically.</div>
+            </form>
+            <div class="divider"></div>
+            <div class="quick-example">
+              <span class="example-icon">✦</span>
+              <span><strong>Queue rule:</strong> The first customer to join is always the first to be served.</span>
+            </div>
+          </article>
+
+          <article class="panel queue-panel">
+            <div class="panel-heading queue-heading">
+              <div><div class="eyebrow">LIVE LINE</div><h2>Waiting queue <span class="count-chip" id="queueChip">0</span></h2></div>
+              <button class="text-btn" id="refreshBtn" type="button">↻ Refresh</button>
+            </div>
+            <div class="queue-header"><span>POSITION / TOKEN</span><span>CUSTOMER</span><span>ARRIVAL TIME</span><span>STATUS</span></div>
+            <div id="queueList" class="queue-list">
+              <div class="empty-state"><div class="empty-illustration">⌁</div><strong>Your queue is clear</strong><p>Add a customer to get started.</p></div>
+            </div>
+            <div class="queue-bottom"><span id="queueSummary">No customers waiting</span><span class="fifo-label"><span class="tiny-dot"></span> FIFO ORDER</span></div>
+          </article>
+        </div>
+
+        <div class="right-column">
+          <article class="panel serving-panel">
+            <div class="panel-heading"><div><div class="eyebrow">SERVICE DESK</div><h2>Now serving</h2></div><span class="desk-icon">▣</span></div>
+            <div class="current-ticket" id="currentTicket">
+              <div class="ticket-placeholder">—</div>
+              <div class="ticket-caption">No active customer</div>
+            </div>
+            <button class="serve-btn" id="serveBtn" type="button">Serve next customer <span>→</span></button>
+            <button class="secondary-btn" id="peekBtn" type="button">Preview next customer</button>
+            <p class="serve-hint" id="serveHint">The next person in line will appear here.</p>
+          </article>
+
+          <article class="panel history-panel">
+            <div class="panel-heading"><div><div class="eyebrow">COMPLETED</div><h2>Recent activity</h2></div><span class="history-icon">↗</span></div>
+            <div id="historyList" class="history-list">
+              <div class="history-empty">Served customers will appear here.</div>
+            </div>
+            <div class="history-footer"><span>Latest completed first</span><button class="text-btn" id="clearHistoryBtn" type="button">Clear history</button></div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>QUEUEFLOW <span class="footer-separator">/</span> DATA STRUCTURES MINI PROJECT</span>
+        <span>FIFO · FIRST IN, FIRST OUT</span>
+      </footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
